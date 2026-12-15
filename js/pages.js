@@ -45,7 +45,7 @@
         '<label class="fld"><span>Nama Wali Kelas</span><input class="inp" id="wali" autocomplete="name" maxlength="120" placeholder="Contoh: SITI UMAMAH, S.Pd.I, M.H" value="' + esc(pilih ? namaAwal(pilih) : '') + '">' +
         '<small>Nama ini akan tercetak di kolom tanda tangan raport. Pastikan ejaan dan gelar benar.</small><small id="err-wali" class="pesan-salah" hidden>' + ik('galat') + 'Isi nama wali kelas (minimal 3 huruf).</small></label>' +
         '<div class="pk-tombol"><button class="btn utama penuh" type="submit" style="min-height:52px">Masuk ke Kelas ' + ik('panah') + '</button></div>' +
-        '<div class="pk-kaki">' + esc(s.peng.NAMA_YAYASAN ? 'Yayasan Pondok Pesantren An-Nur' : '') + '</div></form></div>';
+        '<div class="pk-kaki">Yayasan Pondok Pesantren An-Nur<br><a href="#/admin" class="tautan" style="min-height:36px;font-size:13px">' + ik('perisai') + 'Masuk Admin</a></div></form></div>';
       var inp = ctx.el.querySelector('#wali');
       ctx.on('click', '[data-kelas]', function (e, b) {
         pilih = b.getAttribute('data-kelas');

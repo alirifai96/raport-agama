@@ -367,3 +367,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabula
   #toast-root { top: auto; bottom: 86px; left: 16px; right: 16px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* halaman admin */
+.tab-admin { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tab-admin button { flex: none; border: 0; background: none; padding: 12px 14px; min-height: 44px; font-weight: 600; color: var(--text2); border-bottom: 2px solid transparent; cursor: pointer; }
+.tab-admin button:hover { color: var(--text); }
+.tab-admin button[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--accent); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.grid-2 .fld.lebar { grid-column: 1 / -1; }
+.grid-peng { display: grid; gap: 16px; }
+.tbl-edit td { height: auto; padding: 8px 6px; }
+.tbl-edit .inp { min-height: 38px; padding: 0 8px; }
+.tbl-edit .btn + .btn { margin-left: 4px; }
+@media (max-width: 767px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } .tab-admin { padding: 0 8px; } }
+@media (max-width: 767px) { .bilah-alat .dalam > .baris > img { display: none; } }
