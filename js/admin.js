@@ -68,7 +68,7 @@
     ctx.on('click', '[data-tab]', function (e, b) { R.HST.admin.tab = b.getAttribute('data-tab'); gambar(ctx); window.scrollTo(0, 0); });
     ctx.on('click', '[data-a="keluar"]', function () { Adm.simpan(''); ctx.data = null; R.toast('Keluar dari admin.', 'info'); gambar(ctx); });
     ctx.on('click', '[data-a="segarkan"]', function () { muat(ctx, true).then(function () { R.toast('Data diperbarui.', 'info'); }); });
-    ({ ringkas: iRingkas, peng: iPeng, kelas: iBaris, mapel: iBaris, log: iLog, arsip: function () { }, aman: iAman })[tab](ctx);
+    ({ ringkas: iRingkas, peng: iPeng, kelas: iKelas, mapel: iBaris, log: iLog, arsip: function () { }, aman: iAman })[tab](ctx);
   }
 
   /* ---------------- tab: ringkasan ---------------- */
@@ -140,12 +140,12 @@
     return '<div class="kepala-hal"><div><h2 class="judul">Kelas</h2><p class="sub">Kelas nonaktif tidak tampil di aplikasi (data siswanya tetap ada).</p></div><button class="btn utama" data-a="tambah"' + (R.HST.admin.kelasBaru ? ' disabled' : '') + '>' + ik('tambah') + 'Tambah Kelas</button></div>' +
       '<div class="kartu tabel-wrap"><table class="tbl tbl-edit" data-jenis="kelas"><thead><tr><th>Kode</th><th>Tingkat</th><th>Rombel</th><th>Tingkat (huruf)</th><th>Wali kelas</th><th>Urutan</th><th class="c">Aktif</th><th></th></tr></thead><tbody>' +
       baris.map(function (k) {
-        return '<tr data-id="' + esc(k.id) + '"' + (k.baru ? ' data-baru="1"' : '') + '><td>' + (k.baru ? '<input class="inp" data-f="id" placeholder="IXD" maxlength="12" style="width:90px">' : '<b>' + esc(k.id) + '</b>') + '</td>' +
+        return '<tr data-id="' + esc(k.id) + '"' + (k.baru ? ' data-baru="1"' : '') + '><td><input class="inp" data-f="id" value="' + esc(k.id) + '" placeholder="IXD" maxlength="12" style="width:90px;font-weight:700;text-transform:uppercase" aria-label="Kode kelas"></td>' +
           '<td><input class="inp" data-f="tingkat" value="' + esc(k.tingkat) + '" placeholder="IX" style="width:70px"></td><td><input class="inp" data-f="rombel" value="' + esc(k.rombel) + '" placeholder="A" style="width:60px"></td>' +
           '<td><input class="inp" data-f="nama_tingkat" value="' + esc(k.nama_tingkat) + '" placeholder="SEMBILAN" style="width:130px"></td><td><input class="inp" data-f="nama_wali_kelas" value="' + esc(k.nama_wali_kelas) + '" placeholder="Nama & gelar" style="min-width:220px"></td>' +
           '<td><input class="inp" data-f="urutan" value="' + esc(k.urutan) + '" inputmode="numeric" style="width:64px"></td><td class="c">' + cekbox(k.aktif) + '</td>' +
-          '<td class="r"><button class="btn kecil utama" data-simpan' + (k.baru ? '' : ' disabled') + '>Simpan</button>' + (k.baru ? '<button class="btn kecil hantu" data-a="batal">Batal</button>' : '') + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="catatan">Kode kelas tidak bisa diubah setelah dibuat karena menjadi penghubung data siswa. Nama wali kelas di sini juga diperbarui otomatis saat wali kelas masuk ke aplikasi.</p>';
+          '<td class="r" style="white-space:nowrap"><button class="btn kecil utama" data-simpan' + (k.baru ? '' : ' disabled') + '>Simpan</button>' + (k.baru ? '<button class="btn kecil hantu" data-a="batal">Batal</button>' : '<button class="btn kecil merah ik-saja" data-hapus title="Hapus kelas" aria-label="Hapus kelas ' + esc(k.tingkat + ' ' + k.rombel) + '">' + ik('hapus') + '</button>') + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="catatan">Ubah isian lalu klik Simpan pada baris itu. Mengganti kode kelas ikut memindahkan seluruh data siswanya. Kelas yang dihapus hilang dari aplikasi; datanya tetap tersimpan di spreadsheet (kolom aktif = DIHAPUS) sehingga bisa dipulihkan. Nama wali kelas juga diperbarui otomatis saat wali kelas masuk ke aplikasi.</p>';
   }
   function tMapel(d) {
     var baris = d.mapel.concat(R.HST.admin.mapelBaru ? [{ id: '', urutan: '', nama_mapel: '', singkatan: '', alias: '', kkm: 75, aktif: true, baru: true }] : []);
@@ -167,16 +167,35 @@
     ctx.on('click', '[data-simpan]', function (e, b) {
       var tr = b.closest('tr'), o = {}, baru = tr.hasAttribute('data-baru');
       tr.querySelectorAll('[data-f]').forEach(function (x) { o[x.getAttribute('data-f')] = x.type === 'checkbox' ? x.checked : x.value.trim(); });
-      if (!baru) o.id = tr.getAttribute('data-id');
+      var idLama = tr.getAttribute('data-id');
+      if (jenis === 'kelas') o.id = String(o.id || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      else if (!baru) o.id = idLama;
+      if (jenis === 'kelas' && !o.id) { R.toast('Kode kelas wajib diisi (mis. IXD).', 'err'); return; }
+      if (jenis === 'kelas' && !baru && o.id !== idLama && !window.confirm('Ganti kode kelas ' + idLama + ' menjadi ' + o.id + '? Semua siswa dan nilainya ikut pindah ke kode baru. Wali kelas cukup memilih kelasnya lagi.')) return;
       if (o.aktif === false && !baru && !window.confirm('Nonaktifkan ' + (jenis === 'kelas' ? 'kelas' : 'mata pelajaran') + ' ini? ' + (jenis === 'kelas' ? 'Kelas tidak tampil di aplikasi.' : 'Mapel tidak tampil di raport.') + ' Data tidak dihapus.')) return;
       b.disabled = true; b.textContent = 'Menyimpan…';
-      var payload = jenis === 'kelas' ? { kelas: o, baru: baru } : { mapel: o, baru: baru };
+      var payload = jenis === 'kelas' ? { kelas: o, idLama: baru ? '' : idLama, baru: baru } : { mapel: o, baru: baru };
       kirim(ctx, jenis === 'kelas' ? 'admin.kelas' : 'admin.mapel', payload, (jenis === 'kelas' ? 'Kelas ' : 'Mata pelajaran ') + 'tersimpan.').then(function () { R.HST.admin[kunciBaru] = false; gambar(ctx); }, function () { b.disabled = false; b.textContent = 'Simpan'; });
     });
   }
 
+  function iKelas(ctx) {
+    iBaris(ctx);
+    ctx.on('click', '[data-hapus]', function (e, b) {
+      var id = b.closest('tr').getAttribute('data-id'), k = ctx.data.kelas.filter(function (x) { return x.id === id; })[0] || {}, n = (ctx.data.ringkasan[id] || {}).siswa || 0, nama = (k.tingkat || '') + ' ' + (k.rombel || '');
+      R.Modal.konfirmasi({
+        judul: 'Hapus kelas ' + nama + '?', bahaya: true, ya: n ? 'Hapus kelas & ' + n + ' siswa' : 'Ya, Hapus',
+        pesan: n ? 'Kelas ini masih memiliki <b style="color:var(--danger)">' + n + ' siswa</b> beserta nilainya. Semuanya ikut hilang dari aplikasi (tetap tersimpan di spreadsheet dan bisa dipulihkan admin).' : 'Kelas hilang dari aplikasi. Data lama tetap tersimpan di spreadsheet.'
+      }).then(function (ya) {
+        if (!ya) return;
+        b.disabled = true;
+        kirim(ctx, 'admin.kelasHapus', { id: id, hapusSiswa: n > 0 }, 'Kelas ' + nama + ' dihapus.').catch(function () { b.disabled = false; });
+      });
+    });
+  }
+
   /* ---------------- tab: riwayat ---------------- */
-  var LABEL_AKSI = { NILAI_SIMPAN: 'Simpan nilai', SISWA_TAMBAH: 'Tambah siswa', SISWA_UBAH: 'Ubah siswa', SISWA_HAPUS: 'Hapus siswa', IMPOR: 'Impor Excel', PDF_SIMPAN: 'Simpan PDF', WALI_KELAS: 'Nama wali kelas', ADMIN_MASUK: 'Admin masuk', ADMIN_GAGAL: 'PIN admin salah', ADMIN_PENGATURAN: 'Ubah pengaturan', ADMIN_KELAS_TAMBAH: 'Tambah kelas', ADMIN_KELAS_UBAH: 'Ubah kelas', ADMIN_MAPEL_TAMBAH: 'Tambah mapel', ADMIN_MAPEL_UBAH: 'Ubah mapel', ADMIN_PIN: 'Ganti PIN', ADMIN_KELUAR_SEMUA: 'Akhiri sesi admin' };
+  var LABEL_AKSI = { NILAI_SIMPAN: 'Simpan nilai', SISWA_TAMBAH: 'Tambah siswa', SISWA_UBAH: 'Ubah siswa', SISWA_HAPUS: 'Hapus siswa', IMPOR: 'Impor Excel', PDF_SIMPAN: 'Simpan PDF', WALI_KELAS: 'Nama wali kelas', ADMIN_MASUK: 'Admin masuk', ADMIN_GAGAL: 'PIN admin salah', ADMIN_PENGATURAN: 'Ubah pengaturan', ADMIN_KELAS_TAMBAH: 'Tambah kelas', ADMIN_KELAS_UBAH: 'Ubah kelas', ADMIN_KELAS_KODE: 'Ganti kode kelas', ADMIN_KELAS_HAPUS: 'Hapus kelas', ADMIN_MAPEL_TAMBAH: 'Tambah mapel', ADMIN_MAPEL_UBAH: 'Ubah mapel', ADMIN_PIN: 'Ganti PIN', ADMIN_KELUAR_SEMUA: 'Akhiri sesi admin' };
   function tLog(d) {
     var f = R.HST.admin.logF || '', q = (R.HST.admin.logQ || '').toLowerCase();
     var daftar = d.log.filter(function (l) { return (!f || String(l.id_kelas) === f) && (!q || (l.nama_pengguna + ' ' + l.detail + ' ' + l.aksi).toLowerCase().indexOf(q) > -1); });

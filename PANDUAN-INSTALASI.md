@@ -1,4 +1,4 @@
-# Panduan Instalasi — Aplikasi Raport Agama SMP An-Nur (v1.1.0)
+# Panduan Instalasi — Aplikasi Raport Agama SMP An-Nur (v1.1.1)
 
 Aplikasi ini terdiri dari dua bagian:
 
@@ -31,7 +31,7 @@ Data disimpan di **Google Sheets** (dibuat otomatis), arsip PDF di **Google Driv
 
 ## B. Frontend (GitHub Pages) — ±15 menit
 
-1. Ekstrak `raport-agama-frontend-v1.1.0.zip`. Folder hasil ekstrak **`raport-agama`** inilah folder yang dikirim ke GitHub (di dalamnya langsung terlihat `index.html`, `css`, `js`, `img`).
+1. Ekstrak `raport-agama-frontend-v1.1.1.zip`. Folder hasil ekstrak **`raport-agama`** inilah folder yang dikirim ke GitHub (di dalamnya langsung terlihat `index.html`, `css`, `js`, `img`).
 2. Buka `js/config.js` dengan Notepad, ganti `GANTI_DENGAN_URL_EXEC_APPS_SCRIPT` dengan URL `/exec` dari langkah A6, simpan.
 3. Buat repository **Public** baru di <https://github.com/new> (misal `raport-agama`), **tanpa** README.
 4. Di folder `raport-agama`, buka PowerShell/Terminal lalu jalankan satu per satu:
@@ -51,7 +51,7 @@ Data disimpan di **Google Sheets** (dibuat otomatis), arsip PDF di **Google Driv
 
 1. **Masuk halaman admin**: buka aplikasi → di bawah kartu *Pilih Kelas* klik **Masuk Admin** (atau buka `…/#/admin`) → masukkan PIN admin. Sesi admin berlaku 8 jam di tab itu saja. Salah PIN 5× → dikunci 15 menit.
 2. Tab **Pengaturan Sekolah**: kop raport, `Nama kepala sekolah`, `Semester aktif`, `Tahun pelajaran`, `Diberikan di`, `Pada tanggal` → **Simpan Pengaturan**.
-3. Tab **Kelas**: sesuaikan 5 kelas contoh (kode tidak bisa diubah setelah dibuat), tambah kelas, atau nonaktifkan kelas yang tidak dipakai.
+3. Tab **Kelas**: ubah isian lalu klik **Simpan** pada baris itu (kode, tingkat, rombel, wali kelas, urutan, aktif). Mengganti kode kelas ikut memindahkan semua siswanya. Ikon 🗑 menghapus kelas: kelas yang masih berisi siswa meminta konfirmasi dan siswanya ikut dihapus dari aplikasi. Data tetap tersimpan di spreadsheet (kolom `aktif` = `DIHAPUS`, siswa `dihapus` = `YA`); kosongkan/ubah kembali untuk memulihkan.
 4. Tab **Mata Pelajaran**: nama mapel di raport, nama singkat, alias judul kolom Excel, KKM (maks. 8 mapel; mapel yang tidak dipakai cukup dinonaktifkan).
 5. Tab lain: **Ringkasan** (kemajuan pengisian per kelas + tombol *Buka kelas* untuk mengerjakan tugas wali kelas), **Riwayat** (siapa mengubah apa), **Arsip PDF**, **Keamanan** (ganti PIN, akhiri semua sesi admin).
 6. Bagikan alamat aplikasi **hanya** ke wali kelas (grup WhatsApp internal). PIN admin jangan dibagikan.
