@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Raport Agama SMP An-Nur</title>
+  <meta name="description" content="Aplikasi pengisian dan cetak raport mata pelajaran Agama SMP An-Nur Tebing Suluh.">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./img/icon-192.png">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./css/style.css?v=1.0.0">
+  <script defer src="./js/config.js?v=1.0.0"></script>
+  <script defer src="./js/core.js?v=1.0.0"></script>
+  <script defer src="./js/raport.js?v=1.0.0"></script>
+  <script defer src="./js/pages.js?v=1.0.0"></script>
+  <script defer src="./js/impor.js?v=1.0.0"></script>
+  <script defer src="./js/app.js?v=1.0.0"></script>
+</head>
+<body>
+  <div id="muat" aria-hidden="true"><i></i></div>
+  <div id="app">
+    <header id="topbar" hidden></header>
+    <main id="isi" tabindex="-1">
+      <div class="boot-awal"><img src="./img/logo.png" alt="" width="72" height="72"><p>Memuat Raport Agama…</p></div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="print-area" aria-hidden="true"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+</body>
+</html>
